@@ -1,0 +1,9 @@
+project: savantenvs/vcflib
+target: vcfglxgt-cli
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/vcfglxgt-cli/testsuite
+cmds:
+  - cmd: /mayhem/build/fuzz/vcfglxgt @@
+    afl: true
+    timeout: 10

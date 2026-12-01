@@ -1,0 +1,9 @@
+project: savantenvs/vcflib
+target: pfst-cli
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/pfst-cli/testsuite
+cmds:
+  - cmd: /mayhem/build/fuzz/pFst -y GL -t 0 -b 1,2 -f @@
+    afl: true
+    timeout: 10

@@ -1,0 +1,9 @@
+project: savantenvs/vcflib
+target: vcfputtogetheragain-cli
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/vcfputtogetheragain-cli/testsuite
+cmds:
+  - cmd: /mayhem/build/fuzz/vcfputtogetheragain --validate @@
+    afl: true
+    timeout: 10

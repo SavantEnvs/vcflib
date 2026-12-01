@@ -1,0 +1,8 @@
+project: savantenvs/vcflib
+target: vcf-std-validate
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/vcf-std-validate/testsuite
+cmds:
+  - cmd: /mayhem/build/fuzzers/fuzz_vcfstd
+    libfuzzer: true

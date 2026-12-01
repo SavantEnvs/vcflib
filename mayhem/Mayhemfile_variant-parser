@@ -1,0 +1,9 @@
+project: savantenvs/vcflib
+target: variant-parser
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/variant-parser/testsuite
+cmds:
+  - cmd: /mayhem/build/fuzzers/variant_parse @@
+    afl: true
+    timeout: 10

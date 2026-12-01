@@ -1,0 +1,10 @@
+project: savantenvs/vcflib
+target: vcfintersect-cli
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/vcfintersect-cli/testsuite
+cmds:
+  # mayhem-lint: ok-image-path (read-only side input, committed upstream; nothing is written there)
+  - cmd: /mayhem/build/fuzz/vcfintersect -b @@ /mayhem/samples/sample.vcf
+    afl: true
+    timeout: 10

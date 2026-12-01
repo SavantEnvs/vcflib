@@ -1,0 +1,10 @@
+project: savantenvs/vcflib
+target: vcfleftalign-cli
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/vcfleftalign-cli/testsuite
+cmds:
+  # mayhem-lint: ok-image-path (read-only side input, committed upstream; nothing is written there)
+  - cmd: /mayhem/build/fuzz/vcfleftalign -r /mayhem/test/data/regression/y.fa -w 50 @@
+    afl: true
+    timeout: 10
