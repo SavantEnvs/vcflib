@@ -17,4 +17,4 @@ jobs:
           only-labels: "please file bugs only - try biostars.org instead"
           exempt-issue-labels: "build,enhancement,help wanted,in progress"
           debug-only: false
-          operations-per-run: 100 	
+          operations-per-run: 100
